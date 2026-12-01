@@ -16,7 +16,7 @@ My work combines climate dynamics, radiative feedbacks, and climate modelling to
 
 **Happenings**
 
-16 Nov 2026 -- My paper "Analytical insightsinto the transient climate response", which provides an energy conservative correction to the famous Wigley and Schlesinger (1985), was just published in Journal of Climate [[Article webpage]](https://doi.org/10.1175/JCLI-D-26-0116.1).
+16 Nov 2026 -- My paper "Analytical insights into the transient climate response", which provides an energy conservative correction to the famous Wigley and Schlesinger (1985), was just published in Journal of Climate [[Article webpage]](https://doi.org/10.1175/JCLI-D-26-0116.1).
 
 
 <!-- **Markdown generator** -->
