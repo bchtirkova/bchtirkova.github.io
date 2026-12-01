@@ -4,41 +4,108 @@
 	<title>Talk map</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 	<style>
 		html, body, #map { margin: 0; width: 100%; height: 100%; }
+		.maplibregl-popup-content { font-family: sans-serif; font-size: 13px; }
 	</style>
 
-	<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 	<script src="org-locations.js"></script>
 </head>
 <body>
 	<div id="map"></div>
 	<script type="text/javascript">
-		var map = L.map('map', {maxZoom: 18});
-		L.maplibreGL({
-			style: 'https://api.overpass.ch/v1/ovp_OeUOgK1oOvpvA2ANf2oRDAzbPGtUlFi6/maps/styles/marine.json?lang=en&hillshade=1'
-		}).addTo(map);
-
-		var markers = L.markerClusterGroup({
-			showCoverageOnHover: false,
-			maxClusterRadius: 15
+		var features = addressPoints.map(function (a) {
+			return {
+				type: 'Feature',
+				properties: { description: a[0] },
+				geometry: { type: 'Point', coordinates: [a[2], a[1]] }
+			};
 		});
-		for (var i = 0; i < addressPoints.length; i++) {
-			var a = addressPoints[i];
-			var marker = L.marker(L.latLng(a[1], a[2]), { title: a[0] });
-			marker.bindPopup(a[0]);
-			markers.addLayer(marker);
-		}
-		map.addLayer(markers);
+
 		// Fit all talks (Hawaii to China) in the view
-		map.fitBounds(markers.getBounds(), {padding: [30, 30]});
+		var bounds = new maplibregl.LngLatBounds();
+		features.forEach(function (f) { bounds.extend(f.geometry.coordinates); });
+
+		var map = new maplibregl.Map({
+			container: 'map',
+			style: 'https://api.overpass.ch/v1/ovp_OeUOgK1oOvpvA2ANf2oRDAzbPGtUlFi6/maps/styles/marine.json?lang=en&hillshade=1',
+			bounds: bounds,
+			fitBoundsOptions: { padding: 30 },
+			maxZoom: 18
+		});
+		map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+
+		map.on('load', function () {
+			map.addSource('talks', {
+				type: 'geojson',
+				data: { type: 'FeatureCollection', features: features },
+				cluster: true,
+				clusterRadius: 15,
+				clusterMaxZoom: 14
+			});
+
+			map.addLayer({
+				id: 'clusters',
+				type: 'circle',
+				source: 'talks',
+				filter: ['has', 'point_count'],
+				paint: {
+					'circle-color': '#2f7f93',
+					'circle-radius': 13,
+					'circle-stroke-width': 2,
+					'circle-stroke-color': '#fff'
+				}
+			});
+
+			map.addLayer({
+				id: 'cluster-count',
+				type: 'symbol',
+				source: 'talks',
+				filter: ['has', 'point_count'],
+				layout: {
+					'text-field': ['get', 'point_count_abbreviated'],
+					'text-font': ['Noto Sans Medium'],
+					'text-size': 12
+				},
+				paint: { 'text-color': '#fff' }
+			});
+
+			map.addLayer({
+				id: 'talk',
+				type: 'circle',
+				source: 'talks',
+				filter: ['!', ['has', 'point_count']],
+				paint: {
+					'circle-color': '#2f7f93',
+					'circle-radius': 7,
+					'circle-stroke-width': 2,
+					'circle-stroke-color': '#fff'
+				}
+			});
+
+			// Zoom into a cluster on click
+			map.on('click', 'clusters', async function (e) {
+				var feature = e.features[0];
+				var zoom = await map.getSource('talks').getClusterExpansionZoom(feature.properties.cluster_id);
+				map.easeTo({ center: feature.geometry.coordinates, zoom: zoom });
+			});
+
+			// Show the talk on click
+			map.on('click', 'talk', function (e) {
+				var feature = e.features[0];
+				new maplibregl.Popup()
+					.setLngLat(feature.geometry.coordinates)
+					.setHTML(feature.properties.description)
+					.addTo(map);
+			});
+
+			['clusters', 'talk'].forEach(function (layer) {
+				map.on('mouseenter', layer, function () { map.getCanvas().style.cursor = 'pointer'; });
+				map.on('mouseleave', layer, function () { map.getCanvas().style.cursor = ''; });
+			});
+		});
 	</script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 ---
 title: "Integrated Practical: Python in Geosciences"
 collection: teaching
+order: 4
 role: "Teaching Assistant"
 type: "Master's course"
 venue: "D-USYS, ETH Zürich"

@@ -166,6 +166,16 @@
   -ms-interpolation-mode: bicubic;
 }
 
+/* Hero image as wide as the masthead bar */
+.page__hero:not(.page__hero--overlay) {
+  @include container;
+  padding: 0 1em;
+
+  @include breakpoint($x-large) {
+    max-width: $x-large;
+  }
+}
+
 .page__hero-caption {
   position: absolute;
   bottom: 0;

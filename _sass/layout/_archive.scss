@@ -243,3 +243,66 @@
     }
   }
 }
+
+/*
+   Research page: text with a figure beside it
+   ========================================================================== */
+
+.research-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin-bottom: 1em;
+
+  @include breakpoint($medium) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .research-text {
+    flex: 1 1 50%;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .research-figure {
+    flex: 1 1 50%;
+    margin: 0;
+
+    figcaption {
+      width: 100%;
+      font-family: inherit;
+
+      a {
+        color: var(--global-link-color);
+        text-decoration: underline;
+        border-bottom: none;
+      }
+    }
+
+    > a {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+.research-pubs {
+  font-style: italic;
+  font-size: $type-size-6;
+
+  p {
+    margin: 0 0 0.5em;
+  }
+}
+
+.research-divider {
+  margin: 2.5em 0 1em;
+  border-top: 1px solid var(--global-dark-border-color);
+}

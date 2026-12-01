@@ -1,0 +1,10 @@
+<div class="research-pubs">
+{% for post in site.publications reversed %}
+  {% if post.category == include.category %}
+  <p>
+    {{ post.authors }} ({{ post.date | date: "%Y" }}). {{ post.title }}. {{ post.journal }}.
+    {% if post.doi != "" %}<a href="{{ post.doi | strip }}">[Article webpage]</a>{% endif %}
+  </p>
+  {% endif %}
+{% endfor %}
+</div>

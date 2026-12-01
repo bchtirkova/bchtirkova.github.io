@@ -322,3 +322,17 @@
     }
   }
 }
+
+/*
+   Pages with a hero image: let the sidebar scroll below the image
+   instead of being fixed on top of it
+   ========================================================================== */
+
+.page__hero ~ #main .sidebar {
+  @media screen and (min-width: $sidebar-screen-min-width) {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding-top: 0 !important;  // main.js sets the masthead height inline
+  }
+}

@@ -10,12 +10,14 @@ redirect_from:
   - /about.html
 ---
 
-I am a Postdoctoral fellow at Princeton University. My research focuses on the repartitioning of energy fluxes through the climate system and how this affects the planetary energy balance. Specifically, I am interested in the different spatial and temporal scales of shortwave and longwave radiative anomalies and the physics behind them. Along this road, I try to describe known climate modes of variability like the Pacific Decadal Oscillation using energetic terms.
+I am a postdoctoral fellow at Princeton University. My research focuses on the Earth's energy budget and the mechanisms governing the exchange and redistribution of energy within the climate system. I am particularly interested in developing a theoretical and mechanistic understanding of the relationship between top-of-atmosphere energy imbalance and surface temperature variability across a wide range of spatial and temporal scales.
 
-<!-- ------ -->
+My work combines climate dynamics, radiative feedbacks, and climate modelling to improve our physical understanding of climate sensitivity and the processes that shape the climate system's internal variability and, when externally forced, evolution toward the new equilibrium.
 
-<!-- Happenings -->
-<!-- ====== -->
+**Happenings**
+
+16 Nov 2026 -- My paper "Analytical insightsinto the transient climate response", which provides an energy conservative correction to the famous Wigley and Schlesinger (1985), was just published in Journal of Climate [[Article webpage]](https://doi.org/10.1175/JCLI-D-26-0116.1).
+
 
 <!-- **Markdown generator** -->
 <!-- *Markdown generator* -->
